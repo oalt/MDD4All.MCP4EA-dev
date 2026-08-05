@@ -1,0 +1,24 @@
+[submodule "src/MDD4All.EAFacade.DataModels.Contracts"]
+	path = src/MDD4All.EAFacade.DataModels.Contracts
+	url = https://github.com/oalt/MDD4All.EAFacade.DataModels.Contracts.git
+	branch = dev
+[submodule "src/MDD4All.EAFacade.DataAccess.Cached"]
+	path = src/MDD4All.EAFacade.DataAccess.Cached
+	url = https://github.com/oalt/MDD4All.EAFacade.DataAccess.Cached.git
+	branch = dev
+[submodule "src/MDD4All.EnterpriseArchitect.Manipulations"]
+	path = src/MDD4All.EnterpriseArchitect.Manipulations
+	url = https://github.com/oalt/MDD4All.EnterpriseArchitect.Manipulations.git
+	branch = dev
+[submodule "src/MDD4All.MCP4EA.DataModels.Contracts"]
+	path = src/MDD4All.MCP4EA.DataModels.Contracts
+	url = https://github.com/oalt/MDD4All.MCP4EA.DataModels.Contracts.git
+	branch = dev
+[submodule "src/MDD4All.MCP4EA.EaServer"]
+	path = src/MDD4All.MCP4EA.EaServer
+	url = https://github.com/oalt/MDD4All.MCP4EA.EaServer.git
+	branch = dev
+[submodule "src/MDD4All.MCP4EA.Server"]
+	path = src/MDD4All.MCP4EA.Server
+	url = https://github.com/oalt/MDD4All.MCP4EA.Server.git
+	branch = dev
