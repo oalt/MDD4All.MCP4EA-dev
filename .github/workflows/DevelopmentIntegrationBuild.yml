@@ -47,9 +47,17 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
-          # All repos in .gitmodules are public https:// GitHub repos under the same
-          # account, so the default GITHUB_TOKEN is sufficient. If a submodule is ever
-          # made private, replace this with a PAT that has read access to it.
+          # The default GITHUB_TOKEN is scoped to THIS repository only - it cannot read
+          # the private repos among src/*.gitmodules (or checkout would fail with
+          # "fatal: could not read Username" / "Permission denied" during the submodule
+          # fetch). Instead use a PAT with at least read access to every submodule repo:
+          #   1. Create a fine-grained PAT (or classic PAT with 'repo' scope) on an
+          #      account that has read access to all repos listed in .gitmodules.
+          #   2. Store it as a repository secret named SUBMODULES_TOKEN
+          #      (Settings > Secrets and variables > Actions).
+          # A fine-grained PAT must explicitly list every private submodule repo it may
+          # read; a classic PAT with 'repo' scope covers all of them implicitly.
+          token: ${{ secrets.SUBMODULES_TOKEN }}
 
       - name: Setup .NET 8 SDK
         uses: actions/setup-dotnet@v4
