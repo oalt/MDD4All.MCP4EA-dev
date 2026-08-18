@@ -64,7 +64,7 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
-      - name: Compute version (2026.08.18.<run number>)
+      - name: Compute version from date
         id: version
         run: |
           $date = Get-Date -Format "yyyy.MM.dd"
