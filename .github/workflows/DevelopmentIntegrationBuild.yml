@@ -116,11 +116,18 @@ jobs:
 
           # /MIR mirrors the publish output into the plugin's bin folder, also removing
           # files that are no longer produced (e.g. after a dependency was dropped).
+          # robocopy's exit codes 0-7 all mean success (e.g. 1 = files copied, 3 = files
+          # copied and extra files removed - the normal /MIR result); only >= 8 is a real
+          # failure. GitHub Actions' pwsh shell auto-appends "exit $LASTEXITCODE" at the
+          # end of the step, so $LASTEXITCODE must be reset to 0 after a successful
+          # robocopy run - otherwise a "success" code like 1 or 3 still fails the step.
           robocopy "${{ env.PUBLISH_ROOT }}/server" "${{ env.PLUGIN_BIN_SERVER }}" /MIR /NFL /NDL /NJH /NJS
           if ($LASTEXITCODE -ge 8) { throw "robocopy failed copying server binaries (exit code $LASTEXITCODE)" }
+          $LASTEXITCODE = 0
 
           robocopy "${{ env.PUBLISH_ROOT }}/easerver" "${{ env.PLUGIN_BIN_EASERVER }}" /MIR /NFL /NDL /NJH /NJS
           if ($LASTEXITCODE -ge 8) { throw "robocopy failed copying easerver binaries (exit code $LASTEXITCODE)" }
+          $LASTEXITCODE = 0
 
           Write-Host "Copied server binaries to ${{ env.PLUGIN_BIN_SERVER }}"
           Write-Host "Copied easerver binaries to ${{ env.PLUGIN_BIN_EASERVER }}"
