@@ -20,7 +20,11 @@ param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Debug',
 
-    [string]$EaServerUrl = 'http://localhost:5295'
+    [string]$EaServerUrl = 'http://localhost:5295',
+
+    # Scheduled task the MCP server runs if the EaServer is not reachable,
+    # see register-easerver-task.ps1.
+    [string]$EaServerTaskName = 'MCP4EA-EaServer'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -72,7 +76,9 @@ $mcpConfiguration = [ordered]@{
             args    = @(
                 '${CLAUDE_PLUGIN_ROOT}/server/MDD4All.MCP4EA.Server.dll',
                 '--ea-server-url',
-                $EaServerUrl
+                $EaServerUrl,
+                '--ea-server-task',
+                $EaServerTaskName
             )
         }
     }
@@ -83,5 +89,6 @@ $json = $mcpConfiguration | ConvertTo-Json -Depth 5
 
 Write-Host ''
 Write-Host "Development plugin created in $pluginTarget"
-Write-Host 'Start the EaServer, then run from the repository root:'
+Write-Host 'Register the EaServer task once (.\register-easerver-task.ps1). Then start a new session in the'
+Write-Host 'Claude desktop app (local marketplace .claude-plugin\marketplace.json) or run:'
 Write-Host '  claude --plugin-dir .\artifacts\dev-plugin\ea-modeling'

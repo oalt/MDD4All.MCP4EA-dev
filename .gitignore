@@ -429,3 +429,6 @@ FodyWeavers.xsd
 *.msp
 
 DesignConstraints/
+
+# Personal Claude Code settings
+.claude/settings.local.json
