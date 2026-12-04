@@ -22,7 +22,6 @@
 	path = src/MDD4All.MCP4EA.Server
 	url = https://github.com/oalt/MDD4All.MCP4EA.Server.git
 	branch = dev
-[submodule "src/MDD4All.MCP4EA.Plugin"]
-	path = src/MDD4All.MCP4EA.Plugin
-	url = https://github.com/oalt/MDD4All.MCP4EA.Plugin.git
-	branch = main
+[submodule "ea-modeling-plugin"]
+	path = ea-modeling-plugin
+	url = https://github.com/oalt/ea-modeling-plugin.git
