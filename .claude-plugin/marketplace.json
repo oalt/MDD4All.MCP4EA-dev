@@ -1,14 +1,14 @@
 {
   "name": "mcp4ea-dev",
-  "description": "Local marketplace for testing the development build of the ea-modeling plugin.",
+  "description": "Local marketplace for developing and testing the ea-modeling plugin directly from the repository.",
   "owner": {
     "name": "oalt"
   },
   "plugins": [
     {
       "name": "ea-modeling",
-      "source": "./artifacts/dev-plugin/ea-modeling",
-      "description": "Development build, created by build-dev-plugin.ps1."
+      "source": "./ea-modeling-plugin/ea-modeling",
+      "description": "Development version, starts the MCP server from the source tree."
     }
   ]
 }
