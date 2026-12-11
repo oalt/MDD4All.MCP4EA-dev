@@ -1,0 +1,8 @@
+{
+  "project_directory": {
+    "type": "directory",
+    "title": "EA model folder",
+    "description": "Folder which contains your Enterprise Architect models (.eap / .eapx).",
+    "required": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "specificator",
+  "description": "Plugins of specificator for Claude Code.",
+  "owner": {
+    "name": "specificator"
+  },
+  "plugins": [
+    {
+      "name": "ea-modeling",
+      "source": "./plugins/ea-modeling",
+      "description": "Connects the Sparx Systems Enterprise Architect modeling platform to Claude Code."
+    }
+  ]
+}

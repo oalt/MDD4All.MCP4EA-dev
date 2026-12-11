@@ -1,0 +1,112 @@
+name: Plugin Build
+
+# Builds the MCP server NuGet package (with the EaServer) and the content of the marketplace repository.
+# Version: content of Version.txt + run number. Nothing is published, deployment is manual.
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload_artifacts:
+        description: "Store the build results at this run for download"
+        type: boolean
+        default: false
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - "MCP-Server-Aenderungen.md"
+
+env:
+  SERVER_PROJECT: src/MDD4All.MCP4EA.Server/src/MDD4All.MCP4EA.Server/MDD4All.MCP4EA.Server-dev.csproj
+  EASERVER_PROJECT: src/MDD4All.MCP4EA.EaServer/src/MDD4All.MCP4EA.EaServer/MDD4All.MCP4EA.EaServer-dev.csproj
+
+jobs:
+  build:
+    # Windows: the EaServer is x86 and references Interop.EA.dll.
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          # SUBMODULES_TOKEN is only needed if one of the submodule repositories is private.
+          token: ${{ secrets.SUBMODULES_TOKEN || github.token }}
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Read version
+        run: |
+          $baseVersion = (Get-Content Version.txt -Raw).Trim()
+          if ($baseVersion -notmatch '^\d+\.\d+\.\d+$') {
+            throw "Version.txt must contain MAJOR.MINOR.PATCH, found '$baseVersion'."
+          }
+          "VERSION=$baseVersion.${{ github.run_number }}" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+
+      # Self-contained, so users do not need an x86 .NET runtime.
+      - name: Publish EaServer
+        run: dotnet publish ${{ env.EASERVER_PROJECT }} --configuration Release --runtime win-x86 --self-contained true --output artifacts/easerver -p:Version=${{ env.VERSION }}
+
+      - name: Create NuGet package of the MCP server (contains the EaServer)
+        run: dotnet pack ${{ env.SERVER_PROJECT }} --configuration Release --output artifacts/nuget -p:Version=${{ env.VERSION }} "-p:EaServerPublishDir=$PWD/artifacts/easerver"
+
+      # The folder artifacts/marketplace is the content of the marketplace repository
+      # https://github.com/specificator/mcp4ea-marketplace
+      - name: Copy plugin files
+        run: |
+          $source = (Resolve-Path ea-modeling-plugin/ea-modeling).ProviderPath
+          if (-not (Get-ChildItem "$source/skills/*/SKILL.md")) { throw 'Skills are missing.' }
+
+          # Everything except git metadata (.git, .gitignore, .gitmodules).
+          Get-ChildItem $source -Recurse -Force -File | ForEach-Object {
+            $relativePath = $_.FullName.Substring($source.Length + 1)
+            if ($relativePath -notmatch '(^|[\\/])\.git') {
+              $target = Join-Path artifacts/marketplace/plugins/ea-modeling $relativePath
+              New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
+              Copy-Item -LiteralPath $_.FullName -Destination $target
+            }
+          }
+          Copy-Item ea-modeling-plugin/LICENSE artifacts/marketplace/plugins/ea-modeling
+
+      # The development .mcp.json and README are replaced by the release versions.
+      - name: Write release configuration and version
+        run: |
+          $marketplace = 'artifacts/marketplace'
+          $plugin = "$marketplace/plugins/ea-modeling"
+          New-Item -ItemType Directory -Force -Path "$marketplace/.claude-plugin" | Out-Null
+
+          function Copy-Template($source, $target) {
+            (Get-Content $source -Raw -Encoding UTF8).Replace('{VERSION}', $env:VERSION) |
+              Set-Content $target -Encoding utf8NoBOM
+          }
+          Copy-Template build/plugin-mcp.json "$plugin/.mcp.json"
+          Copy-Template build/plugin-README.md "$plugin/README.md"
+          Copy-Template build/marketplace.json "$marketplace/.claude-plugin/marketplace.json"
+          Copy-Template build/marketplace-README.md "$marketplace/README.md"
+
+          # Version and the settings the user is asked for are added to the manifest.
+          $manifestPath = "$plugin/.claude-plugin/plugin.json"
+          $manifest = Get-Content $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+          $manifest.version = $env:VERSION
+          $userConfig = Get-Content build/plugin-userConfig.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          $manifest | Add-Member -NotePropertyName userConfig -NotePropertyValue $userConfig
+          $manifest | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding utf8NoBOM
+
+      - name: Zip marketplace content
+        run: Compress-Archive -Path artifacts/marketplace/* -DestinationPath "artifacts/mcp4ea-marketplace-$env:VERSION.zip"
+
+      # Only on request (manual run with the option set).
+      - name: Store build results
+        if: ${{ inputs.upload_artifacts }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp4ea-${{ env.VERSION }}
+          path: |
+            artifacts/nuget/*.nupkg
+            artifacts/*.zip
+          if-no-files-found: error

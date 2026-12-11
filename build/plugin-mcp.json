@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "enterprise-architect": {
+      "type": "stdio",
+      "command": "dnx",
+      "args": [
+        "MDD4All.MCP4EA.Server@{VERSION}",
+        "--yes",
+        "--",
+        "--project-directory",
+        "${user_config.project_directory}",
+        "--ea-server-url",
+        "http://localhost:5297",
+        "--ea-server-task",
+        "MCP4EA-EaServer-Plugin"
+      ]
+    }
+  }
+}
