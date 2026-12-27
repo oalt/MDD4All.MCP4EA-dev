@@ -4,8 +4,11 @@ Claude Code plugin marketplace with the `ea-modeling` plugin ({VERSION}) for Spa
 
 ## Requirements
 
-- Windows with Enterprise Architect
+- Windows with Enterprise Architect (tested with EA 14.1 and 17.1, 32-bit)
 - .NET 10 SDK
+
+Model content which Claude reads through the plugin is sent to Anthropic. This is an independent project, not
+affiliated with or endorsed by Sparx Systems.
 
 ## Installation
 

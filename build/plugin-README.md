@@ -4,7 +4,8 @@ Claude Code plugin which connects Sparx Systems Enterprise Architect (EA) throug
 
 ## Requirements
 
-- Windows with Enterprise Architect
+- Windows with Enterprise Architect. Tested with EA 14.1 and 17.1 (32-bit), other versions are not tested.
+- EA model files in `.eap` or `.eapx` format. `.qea` files are not listed by the plugin.
 - .NET 10 SDK (for `dnx`, which starts the MCP server from the NuGet package `MDD4All.MCP4EA.Server`)
 
 ## Installation
@@ -27,9 +28,20 @@ At the first access to EA the MCP server
 
 - copies the EaServer, the process which talks to EA, to `%LOCALAPPDATA%\MCP4EA`,
 - registers the Windows scheduled task `MCP4EA-EaServer-Plugin` for your user and starts it.
-  The EaServer listens on `http://localhost:5297` and keeps running after the session has ended.
+  The EaServer listens on `http://localhost:5297` and keeps running after the session has ended. It only
+  accepts requests with the access token stored in `%LOCALAPPDATA%\MCP4EA\easerver.token`.
 
 A new version of the plugin updates the EaServer automatically.
+
+## Your model data
+
+Model content which Claude reads through this plugin (names, notes, tagged values, diagrams and so on) is sent
+to Anthropic as part of the conversation. Check that you are allowed to share the content of your models.
+
+## Trademarks
+
+This is an independent project. It is not affiliated with or endorsed by Sparx Systems. Enterprise Architect
+is a product of Sparx Systems Pty Ltd.
 
 ## Uninstall
 
