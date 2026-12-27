@@ -75,6 +75,8 @@ Almost all content is in submodules (nested ones below the plugin):
   replaced), then the marketplace content. The marketplace repository `specificator/mcp4ea-marketplace` is the
   submodule `mcp4ea-marketplace/` (branch `main`). Its content is generated, never edit it by hand: replace all
   of it with the content of the build's ZIP, commit, push, then commit the submodule reference here.
+  `.\publish-marketplace.ps1` does the download and replacement from the newest build with stored results,
+  checks the server package on nuget.org and prints the commands for commit and push.
 - Publishing is done or explicitly approved by the project owner.
 - The repositories are public: never commit secrets, customer models or personal data.
 
