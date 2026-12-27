@@ -8,7 +8,10 @@
     {
       "name": "ea-modeling",
       "source": "./plugins/ea-modeling",
-      "description": "Connects the Sparx Systems Enterprise Architect modeling platform to Claude Code."
+      "description": "Connects the Sparx Systems Enterprise Architect modeling platform to Claude Code.",
+      "author": {
+        "name": "SpecIFicator - Dr. Oliver Alt"
+      }
     }
   ]
 }
