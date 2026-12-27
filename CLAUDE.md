@@ -71,8 +71,10 @@ Almost all content is in submodules (nested ones below the plugin):
   since the server version was raised.
 - `.github/workflows/build.yml` builds package and marketplace content but publishes nothing. With the input
   `upload_artifacts` a manual run stores both for download.
-- Release order: NuGet package to nuget.org, then the marketplace content to
-  `specificator/mcp4ea-marketplace` (generated, do not edit there). A published version cannot be replaced.
+- Release order: NuGet package to nuget.org (only if the server version is new, a published version cannot be
+  replaced), then the marketplace content. The marketplace repository `specificator/mcp4ea-marketplace` is the
+  submodule `mcp4ea-marketplace/` (branch `main`). Its content is generated, never edit it by hand: replace all
+  of it with the content of the build's ZIP, commit, push, then commit the submodule reference here.
 - Publishing is done or explicitly approved by the project owner.
 - The repositories are public: never commit secrets, customer models or personal data.
 

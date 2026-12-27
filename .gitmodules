@@ -25,3 +25,7 @@
 [submodule "ea-modeling-plugin"]
 	path = ea-modeling-plugin
 	url = https://github.com/oalt/ea-modeling-plugin.git
+[submodule "mcp4ea-marketplace"]
+	path = mcp4ea-marketplace
+	url = https://github.com/specificator/mcp4ea-marketplace.git
+	branch = main
