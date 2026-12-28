@@ -20,7 +20,7 @@ claude plugin marketplace add specificator/mcp4ea-marketplace
 claude plugin install ea-modeling@specificator
 ```
 
-When the plugin is enabled, it asks for the folder with your EA models. See the
+Your EA models can be in any folder, you name them in the chat. See the
 [plugin README](plugins/ea-modeling/README.md) for details.
 
 The content of this repository is generated, do not edit it by hand.

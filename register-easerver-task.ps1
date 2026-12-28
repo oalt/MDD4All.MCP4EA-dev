@@ -14,12 +14,10 @@
     Unregister-ScheduledTask -TaskName MCP4EA-EaServer -Confirm:$false
 
 .EXAMPLE
-    .\register-easerver-task.ps1 -ProjectDirectory C:\Models
+    .\register-easerver-task.ps1
 #>
 [CmdletBinding()]
 param(
-    [string]$ProjectDirectory,
-
     [string]$EaServerUrl = 'http://localhost:5295',
 
     [ValidateSet('Debug', 'Release')]
@@ -30,19 +28,13 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-if (-not $ProjectDirectory) {
-    $ProjectDirectory = Join-Path $PSScriptRoot 'EA'
-}
-# A trailing backslash would escape the closing quote of the argument.
-$ProjectDirectory = (Resolve-Path $ProjectDirectory).ProviderPath.TrimEnd('\')
-
 $executable = Join-Path $PSScriptRoot "src\MDD4All.MCP4EA.EaServer\src\MDD4All.MCP4EA.EaServer\bin\$Configuration\net8.0\MDD4All.MCP4EA.EaServer.exe"
 if (-not (Test-Path $executable)) {
     throw "EaServer not found: '$executable'. Build the EaServer project first."
 }
 
 $action = New-ScheduledTaskAction -Execute $executable `
-    -Argument "--project-directory `"$ProjectDirectory`" --urls $EaServerUrl" `
+    -Argument "--urls $EaServerUrl" `
     -WorkingDirectory (Split-Path $executable)
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Seconds 0)
@@ -52,5 +44,4 @@ Register-ScheduledTask -TaskName $TaskName -Action $action -Settings $settings -
 
 Write-Host "Scheduled task '$TaskName' registered."
 Write-Host "  EaServer:          $executable"
-Write-Host "  Project directory: $ProjectDirectory"
 Write-Host "  URL:               $EaServerUrl"

@@ -54,7 +54,6 @@ Almost all content is in submodules (nested ones below the plugin):
 | MCP server | `dotnet run` from the sources | `dnx MDD4All.MCP4EA.Server@<server version>` |
 | EaServer port | 5295 | 5297 |
 | Scheduled task | `MCP4EA-EaServer`, registered by `register-easerver-task.ps1` | `MCP4EA-EaServer-Plugin`, installed by the MCP server |
-| Model folder | `EA/` | user setting "EA model folder" |
 
 - Skills are used in both setups and describe the **release** values.
 - Release templates of `.mcp.json` and the READMEs are in `build/`, not in the plugin folder.
@@ -100,5 +99,5 @@ marketplace and install `ea-modeling@specificator`. In Git Bash call `dnx.cmd` i
 
 - EA write calls must be sequential, never in parallel.
 - `ea-modeling/templates/` holds the empty models (`Empty.eapx`, `EmptyFMC4SE.eapx`) which are copied to start a
-  new model. `EA/` holds test models for development.
+  new model. `EA/` holds test models for development. Models can be in any folder, `open_project` takes their full path.
 - Tested EA versions: 14.1 and 17.1 (32-bit). The server lists `.eap`/`.eapx` files, not `.qea`.

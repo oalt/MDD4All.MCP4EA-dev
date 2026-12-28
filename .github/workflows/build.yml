@@ -110,12 +110,10 @@ jobs:
           Copy-Template build/marketplace.json "$marketplace/.claude-plugin/marketplace.json"
           Copy-Template build/marketplace-README.md "$marketplace/README.md"
 
-          # Version and the settings the user is asked for are added to the manifest.
+          # The version is added to the manifest.
           $manifestPath = "$plugin/.claude-plugin/plugin.json"
           $manifest = Get-Content $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
           $manifest.version = $env:VERSION
-          $userConfig = Get-Content build/plugin-userConfig.json -Raw -Encoding UTF8 | ConvertFrom-Json
-          $manifest | Add-Member -NotePropertyName userConfig -NotePropertyValue $userConfig
           $manifest | ConvertTo-Json -Depth 5 | Set-Content $manifestPath -Encoding utf8NoBOM
 
       - name: Zip marketplace content

@@ -18,7 +18,8 @@ claude plugin marketplace add specificator/mcp4ea-marketplace
 claude plugin install ea-modeling@specificator
 ```
 
-When the plugin is enabled, it asks for the folder with your EA models. Nothing else has to be set up. Use
+Nothing has to be set up. Your EA models can be in any folder: tell Claude in the chat where a model is, or where
+a new one shall be created and what its name is. Without such a statement Claude chooses or asks. Use
 `/mcp` to check whether the MCP server is connected. The first start takes longer, because the package is
 downloaded.
 

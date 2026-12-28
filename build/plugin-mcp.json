@@ -7,8 +7,6 @@
         "MDD4All.MCP4EA.Server@{SERVER_VERSION}",
         "--yes",
         "--",
-        "--project-directory",
-        "${user_config.project_directory}",
         "--ea-server-url",
         "http://localhost:5297",
         "--ea-server-task",
